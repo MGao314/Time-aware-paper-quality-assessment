@@ -1,0 +1,70 @@
+"""Publication-only features and dated citation features at a fixed age."""
+
+from collections import Counter, defaultdict
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date, timedelta
+from math import log1p
+import re
+
+from paper_quality.aggregation.contributions import ContributionSummary, summarize_contributions
+from paper_quality.citation_quality.weighting import CitationEvidence, citation_evidence
+from paper_quality.data.schema import Citation, Dataset, Paper
+
+
+_WORD = re.compile(r"\b\w+\b")
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    paper: Paper
+    through: date
+    text: str
+    abstract_word_count: int
+    structured: dict[str, float | str]
+    evidence: CitationEvidence
+    contributions: ContributionSummary
+
+
+def index_citations(dataset: Dataset) -> dict[str, list[Citation]]:
+    by_paper: dict[str, list[Citation]] = defaultdict(list)
+    for citation in dataset.citations:
+        by_paper[citation.paper_id].append(citation)
+    return dict(by_paper)
+
+
+def make_snapshot(
+    paper: Paper, citations: Sequence[Citation], age_days: int, citation_weights: dict[str, float],
+) -> Snapshot:
+    if age_days < 0:
+        raise ValueError("Snapshot age cannot be negative")
+    through = paper.published_on + timedelta(days=age_days)
+    matching = (citation for citation in citations if citation.paper_id == paper.id)
+    evidence = citation_evidence(matching, through, citation_weights)
+    contributions = summarize_contributions(paper, evidence)
+    context = paper.context
+    prior_publications = context.author_prior_publications if context else None
+    field_share = context.venue_prior_field_share if context else None
+    words = len(_WORD.findall(paper.abstract))
+    structured = {
+        "field": paper.field,
+        "abstract_length": log1p(words),
+        "prior_publications": log1p(prior_publications or 0),
+        "prior_publications_missing": float(prior_publications is None),
+        "venue_field_share": field_share or 0.0,
+        "venue_field_share_missing": float(field_share is None),
+        "contribution_count": log1p(len(contributions.items)),
+        "weighted_citations": log1p(evidence.total_weight),
+        "max_attributed_weight": log1p(contributions.max_attributed_weight),
+        "mean_attributed_weight": log1p(contributions.mean_attributed_weight),
+        "unattributed_weight": log1p(contributions.unattributed_weight),
+    }
+    for kind, count in Counter(item.kind for item in contributions.items).items():
+        structured[f"contribution:{kind}"] = log1p(count)
+    for function, count in evidence.function_counts.items():
+        structured[f"citation:{function}"] = log1p(count * citation_weights[function])
+
+    text = "\n".join((paper.title, paper.abstract, *(item.description for item in paper.contributions)))
+    if not _WORD.search(text):
+        text = "__empty_text__"
+    return Snapshot(paper, through, text, words, structured, evidence, contributions)
