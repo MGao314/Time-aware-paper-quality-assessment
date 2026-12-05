@@ -99,6 +99,10 @@ With the default fixture, the synthetic relationship between terminology and the
 
 The fixture's independently generated endpoint and deliberate shift exercise the evaluation protocol. Performance on real papers, the citation rules, and the default weights remain unvalidated.
 
+## AI assistance
+
+OpenAI Codex assisted with drafting the specification, implementing the prototype, and writing tests. The assessment pipeline runs locally using the statistical models and citation rules described above.
+
 ## Repository layout
 
 ```text

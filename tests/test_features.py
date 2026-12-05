@@ -8,7 +8,7 @@ from paper_quality.config import load_config
 from paper_quality.data.io import load_dataset, save_dataset
 from paper_quality.data.schema import Citation, Contribution, Dataset, Paper, PublicationContext
 from paper_quality.data.synthetic import generate_dataset
-from paper_quality.features.snapshots import make_snapshot
+from paper_quality.features.snapshots import index_citations, make_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +56,15 @@ class FeatureTests(unittest.TestCase):
         self.assertAlmostEqual(early.contributions.mean_attributed_weight, 0.8)
         self.assertAlmostEqual(early.contributions.unattributed_weight, 0.3)
         self.assertAlmostEqual(late.contributions.mean_attributed_weight, 1.35)
+
+        day_zero = make_snapshot(paper, citations, 0, weights)
+        for age in (0, 1):
+            with self.subTest(age=age):
+                added = Citation("p", f"new-{age}", published + timedelta(days=age),
+                                 function="deep_use", contribution_id="proof")
+                dataset = Dataset((paper,), (*citations, added))
+                indexed = index_citations(dataset)[paper.id]
+                self.assertEqual(make_snapshot(paper, indexed, 0, weights), day_zero)
 
     def test_abstract_surfaces_conceptual_and_proof_cues(self):
         paper = Paper(
