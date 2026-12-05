@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-quality"
+version = "0.1.0"
+description = "Time-aware scholarly paper assessment research prototype"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.3.5", "scipy==1.17.0", "scikit-learn==1.8.0"]
+
+[project.scripts]
+paper-quality = "paper_quality.serving.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["paper_quality*"]

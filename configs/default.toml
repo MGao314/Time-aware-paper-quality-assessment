@@ -1,0 +1,27 @@
+[protocol]
+training_years = [2009, 2014]
+calibration_years = [2017, 2018]
+test_years = [2021, 2023]
+evaluation_as_of = 2026-01-01
+outcome_horizon_days = 730
+minimum_cohort_size = 8
+
+[model]
+checkpoints_days = [0, 180, 365]
+recency_half_life_years = 4.0
+max_pairs_per_cohort = 1500
+seed = 42
+
+[uncertainty]
+interval_coverage = 0.8
+max_interval_width = 0.75
+minimum_calibration_per_field = 8
+minimum_abstract_words = 12
+
+[citation_weights]
+review_mention = 0.15
+background = 0.30
+result = 0.75
+method = 1.10
+deep_use = 1.60
+unknown = 0.0
