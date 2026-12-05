@@ -33,14 +33,33 @@ def index_citations(dataset: Dataset) -> dict[str, list[Citation]]:
     return dict(by_paper)
 
 
-def make_snapshot(
-    paper: Paper, citations: Sequence[Citation], age_days: int, citation_weights: dict[str, float],
-) -> Snapshot:
+def eligible_citations(
+    paper: Paper, citations: Sequence[Citation], age_days: int,
+) -> list[Citation]:
     if age_days < 0:
         raise ValueError("Snapshot age cannot be negative")
     through = paper.published_on + timedelta(days=age_days)
-    matching = (citation for citation in citations if citation.paper_id == paper.id)
-    evidence = citation_evidence(matching, through, citation_weights)
+    contribution_ids = {contribution.id for contribution in paper.contributions}
+    eligible = []
+    for citation in citations:
+        if citation.paper_id != paper.id or citation.observed_on > through:
+            continue
+        if citation.observed_on < paper.published_on:
+            raise ValueError(f"Citation of {paper.id} predates publication")
+        if age_days == 0 and citation.observed_on >= paper.published_on:
+            continue
+        if citation.contribution_id is not None and citation.contribution_id not in contribution_ids:
+            raise ValueError(f"Unknown contribution {citation.contribution_id!r} on {paper.id}")
+        eligible.append(citation)
+    return eligible
+
+
+def make_snapshot(
+    paper: Paper, citations: Sequence[Citation], age_days: int, citation_weights: dict[str, float],
+) -> Snapshot:
+    visible = eligible_citations(paper, citations, age_days)
+    through = paper.published_on + timedelta(days=age_days)
+    evidence = citation_evidence(visible, through, citation_weights)
     contributions = summarize_contributions(paper, evidence)
     context = paper.context
     prior_publications = context.author_prior_publications if context else None

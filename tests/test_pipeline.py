@@ -2,10 +2,12 @@ from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from paper_quality.config import load_config
 from paper_quality.data.schema import Citation
 from paper_quality.data.synthetic import generate_dataset
+from paper_quality.evaluation.metrics import summarize_metrics
 from paper_quality.evaluation.protocol import backtest, evaluate
 from paper_quality.models.assessor import fit_assessor
 
@@ -91,3 +93,48 @@ class PipelineTests(unittest.TestCase):
                 years[-1]["change_from_first_test_year"]["percentile_mae"],
                 years[-1]["percentile_mae"] - years[0]["percentile_mae"],
             )
+
+    def test_scoring_requires_model_available_at_evidence_cutoff(self):
+        paper = self.paper
+        cutoff = paper.published_on
+        later = replace(self.assessor, available_on=cutoff + timedelta(days=1))
+        with self.assertRaisesRegex(ValueError, "Model is available from"):
+            later.assess(paper, (), later.available_on)
+
+        available = replace(self.assessor, available_on=cutoff)
+        scored = available.assess(paper, (), cutoff)
+        self.assertEqual(scored.model_available_on, scored.evidence_through)
+        self.assertEqual(scored.status, "scored")
+
+    def test_year_report_warns_when_coverage_is_over_ten_points_below_nominal(self):
+        for coverage, expected in ((0.55, True), (0.75, False), (0.70, False)):
+            with self.subTest(coverage=coverage):
+                metrics = {**summarize_metrics([]), "interval_coverage": coverage}
+                with patch("paper_quality.evaluation.protocol.summarize_metrics", return_value=metrics):
+                    report = evaluate(self.dataset, self.config)
+                for checkpoint in report["checkpoints"]:
+                    for row in checkpoint["by_year"]:
+                        self.assertEqual(row["nominal_coverage"], 0.80)
+                        self.assertEqual(row["interval_coverage"], coverage)
+                        if expected:
+                            self.assertIs(row["UNDERCOVERAGE_WARNING"], True)
+                        else:
+                            self.assertNotIn("UNDERCOVERAGE_WARNING", row)
+
+    def test_direct_scoring_citation_checkpoint_boundaries(self):
+        paper = self.paper
+        published = paper.published_on
+        citations = [
+            Citation(paper.id, f"citing-{age}", published + timedelta(days=age),
+                     function="method", contribution_id=paper.contributions[0].id)
+            for age in (0, 1, 180)
+        ]
+        baseline = self.assessor.assess(paper, (), published)
+        for citation in citations[:2]:
+            with self.subTest(observed_on=citation.observed_on):
+                self.assertEqual(self.assessor.assess(paper, [citation], published), baseline)
+
+        updated = self.assessor.assess(paper, citations[-1:], published + timedelta(days=180))
+        self.assertEqual(updated.checkpoint_days, 180)
+        self.assertEqual(updated.citation_function_counts, {"method": 1})
+        self.assertAlmostEqual(updated.weighted_citations, 1.1)

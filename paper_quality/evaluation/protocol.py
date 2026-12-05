@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import asdict
+from decimal import Decimal
 
 import numpy as np
 
@@ -65,18 +66,25 @@ def _checkpoint_report(
         for cohort in assessor.training.cohorts for paper in cohort.papers
     ]
     training_citation_mean = float(np.mean(training_weights))
+    nominal_coverage = model.interval.coverage
+    warning_cutoff = Decimal(str(nominal_coverage)) - Decimal("0.10")
     by_year_reports = []
     for year, rows in sorted(by_year.items()):
         metrics = summarize_metrics(rows)
         snapshots = snapshots_by_year[year]
         weight_mean = float(np.mean([snapshot.evidence.total_weight for snapshot in snapshots]))
-        by_year_reports.append({
+        year_report = {
             "year": year,
             **metrics,
+            "nominal_coverage": nominal_coverage,
             "out_of_vocabulary_rate": out_of_vocabulary_rate(model.encoder.text, snapshots),
             "mean_weighted_citations": weight_mean,
             "mean_weighted_citations_change_from_training": weight_mean - training_citation_mean,
-        })
+        }
+        observed_coverage = metrics["interval_coverage"]
+        if observed_coverage is not None and Decimal(str(observed_coverage)) < warning_cutoff:
+            year_report["UNDERCOVERAGE_WARNING"] = True
+        by_year_reports.append(year_report)
     reference = by_year_reports[0]
     tracked = ("percentile_mae", "cohort_macro_spearman", "cohort_macro_pair_accuracy",
                "interval_coverage", "abstention_rate")

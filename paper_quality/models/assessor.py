@@ -88,14 +88,15 @@ class Assessor:
     def assess(self, paper: Paper, citations: Sequence[Citation], as_of: date) -> Assessment:
         if as_of < paper.published_on:
             raise ValueError("Assessment date precedes publication")
-        if as_of < self.available_on:
-            raise ValueError(f"Model is available from {self.available_on.isoformat()}")
         if paper.id in self.fitted_paper_ids:
             raise ValueError(f"{paper.id} was used to fit or calibrate this model")
         age = (as_of - paper.published_on).days
         checkpoint = max(day for day in self.checkpoints if day <= age)
         model = self.checkpoints[checkpoint]
         snapshot = make_snapshot(paper, citations, checkpoint, self.config.citation_weights)
+        model_available_on = self.available_on
+        if model_available_on > snapshot.through:
+            raise ValueError(f"Model is available from {model_available_on.isoformat()}")
         predicted = float(model.predictor.predict(model.encoder.transform([snapshot]))[0])
         bounds, reasons = model.uncertainty_for(snapshot, predicted)
         contributions = snapshot.contributions
@@ -104,7 +105,7 @@ class Assessor:
             field=paper.field,
             cohort_year=paper.published_on.year,
             requested_as_of=as_of,
-            model_available_on=self.available_on,
+            model_available_on=model_available_on,
             checkpoint_days=checkpoint,
             evidence_through=snapshot.through,
             status="insufficient_evidence" if reasons else "scored",
