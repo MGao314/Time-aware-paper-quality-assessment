@@ -40,6 +40,15 @@ class ContributionSummary:
         return fsum(item.weighted_citations for item in self.items) / len(self.items)
 
 
+def check_contribution_reconciliation(
+    items: tuple[ContributionSignal, ...], unattributed_weight: float, expected_weight: float,
+) -> None:
+    actual_weight = fsum(item.weighted_citations for item in items) + unattributed_weight
+    if abs(actual_weight - expected_weight) <= 1e-9:
+        return
+    raise ValueError(f"Contribution weight mismatch (expected {expected_weight}, actual {actual_weight})")
+
+
 def summarize_contributions(paper: Paper, evidence: CitationEvidence) -> ContributionSummary:
     attributed: dict[str, list[float]] = {}
     unattributed = []
@@ -58,4 +67,6 @@ def summarize_contributions(paper: Paper, evidence: CitationEvidence) -> Contrib
         kinds = [kind for kind, pattern in _FALLBACK_KINDS.items() if pattern.search(paper.abstract)]
         items = tuple(ContributionSignal(None, kind, "abstract", 0.0)
                       for kind in kinds or ["other"])
-    return ContributionSummary(items, fsum(unattributed))
+    summary = ContributionSummary(items, fsum(unattributed))
+    check_contribution_reconciliation(summary.items, summary.unattributed_weight, evidence.total_weight)
+    return summary

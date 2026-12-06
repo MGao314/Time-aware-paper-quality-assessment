@@ -1,8 +1,8 @@
 """Publication-only features and dated citation features at a fixed age."""
 
 from collections import Counter, defaultdict
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from math import log1p
 import re
@@ -10,6 +10,7 @@ import re
 from paper_quality.aggregation.contributions import ContributionSummary, summarize_contributions
 from paper_quality.citation_quality.weighting import CitationEvidence, citation_evidence
 from paper_quality.data.schema import Citation, Dataset, Paper
+from paper_quality.features.leakage import check_no_leakage
 
 
 _WORD = re.compile(r"\b\w+\b")
@@ -24,6 +25,8 @@ class Snapshot:
     structured: dict[str, float | str]
     evidence: CitationEvidence
     contributions: ContributionSummary
+    # Latest source date per field when the source provides finer-grained provenance.
+    field_availability: Mapping[str, date] = field(default_factory=dict)
 
 
 def index_citations(dataset: Dataset) -> dict[str, list[Citation]]:
@@ -86,4 +89,6 @@ def make_snapshot(
     text = "\n".join((paper.title, paper.abstract, *(item.description for item in paper.contributions)))
     if not _WORD.search(text):
         text = "__empty_text__"
-    return Snapshot(paper, through, text, words, structured, evidence, contributions)
+    snapshot = Snapshot(paper, through, text, words, structured, evidence, contributions)
+    check_no_leakage(snapshot, None)
+    return snapshot

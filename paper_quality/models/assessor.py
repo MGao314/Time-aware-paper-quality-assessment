@@ -7,10 +7,11 @@ from typing import Sequence
 
 import numpy as np
 
-from paper_quality.aggregation.contributions import ContributionSignal
+from paper_quality.aggregation.contributions import ContributionSignal, check_contribution_reconciliation
 from paper_quality.config import Config, UncertaintyConfig
 from paper_quality.data.schema import Citation, Dataset, Paper
 from paper_quality.features.encoder import FeatureEncoder
+from paper_quality.features.leakage import check_no_leakage
 from paper_quality.features.snapshots import Snapshot, index_citations, make_snapshot
 from paper_quality.models.early import EarlyPredictor
 from paper_quality.models.pairwise import PairwiseRanker
@@ -97,10 +98,12 @@ class Assessor:
         model_available_on = self.available_on
         if model_available_on > snapshot.through:
             raise ValueError(f"Model is available from {model_available_on.isoformat()}")
+        check_no_leakage(snapshot, None)
         predicted = float(model.predictor.predict(model.encoder.transform([snapshot]))[0])
         bounds, reasons = model.uncertainty_for(snapshot, predicted)
         contributions = snapshot.contributions
-        return Assessment(
+        total_selected_weight = snapshot.evidence.total_weight
+        assessment = Assessment(
             paper_id=paper.id,
             field=paper.field,
             cohort_year=paper.published_on.year,
@@ -114,12 +117,16 @@ class Assessor:
             nominal_coverage=model.interval.coverage,
             abstention_reasons=reasons,
             citation_function_counts=snapshot.evidence.function_counts,
-            weighted_citations=snapshot.evidence.total_weight,
+            weighted_citations=total_selected_weight,
             contributions=contributions.items,
             max_attributed_weight=contributions.max_attributed_weight,
             mean_attributed_weight=contributions.mean_attributed_weight,
             unattributed_weight=contributions.unattributed_weight,
         )
+        check_contribution_reconciliation(
+            assessment.contributions, assessment.unattributed_weight, total_selected_weight,
+        )
+        return assessment
 
 
 def fit_assessor(dataset: Dataset, config: Config) -> Assessor:

@@ -7,6 +7,7 @@ from scipy.special import expit
 from scipy.sparse import csr_matrix, vstack
 from sklearn.linear_model import LogisticRegression
 
+from paper_quality.errors import LeakageError
 from paper_quality.temporal.splits import Cohort
 
 
@@ -42,6 +43,13 @@ class PairwiseRanker:
         left, right, labels, weights = [], [], [], []
         offset = 0
         for cohort in cohorts:
+            # Each publication year belongs to one split, so pairs must stay within this cohort.
+            for paper in cohort.papers:
+                if paper.published_on.year != cohort.year:
+                    raise LeakageError(
+                        "Paper.published_on", paper.published_on,
+                        f"paper {paper.id!r} is outside preference cohort year {cohort.year}",
+                    )
             pairs = sample_pairs(cohort.percentiles, cap, rng)
             count = len(pairs.left)
             if count:

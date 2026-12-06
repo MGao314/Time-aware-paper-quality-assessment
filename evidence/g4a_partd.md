@@ -4,8 +4,6 @@ The scripts ran from the repository root in the Cloud sandbox with the G4a worki
 
 ## 1. Field-side leakage
 
-The script creates a real snapshot with the disallowed field. The public scorer accepts the paper and citations, builds a fresh snapshot, and excludes the 12 late citations.
-
 ```python
 from dataclasses import replace
 
@@ -50,7 +48,11 @@ else:
 DID NOT FIRE: Assessor.assess builds its own Day 0 snapshot at 2021-11-23 and accepts no input for citation_count_at_3y (available 2024-11-23); the late citations contributed weight 0.0.
 ```
 
-DID NOT FIRE. The injected field could not enter the pipeline through the public scorer. Snapshot construction occurs at [paper_quality/models/assessor.py:97](../paper_quality/models/assessor.py#L97).
+### Architecture finding
+
+`make_snapshot` and `Assessor.assess` accept paper and citation records and build the feature dictionary internally. The public API therefore has no path for injecting `citation_count_at_3y` as a feature. The field-side check in `check_no_leakage` protects against future refactors that introduce an external feature source. The unit test [`test_snapshot_with_outcome_field_raises`](../tests/test_leakage.py) verifies the field-side logic on a real snapshot with a prohibited outcome field.
+
+fired at: n/a (no public injection path); unit test covers the logic.
 
 `grep -nE "mock|patch|monkeypatch" /tmp/ce1_field.py` exited 1. Stdout was empty.
 
