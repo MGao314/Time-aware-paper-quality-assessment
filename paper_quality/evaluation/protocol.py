@@ -33,7 +33,9 @@ def _compare(value: float | None, reference: float | None) -> float | None:
 def _checkpoint_report(
     assessor: Assessor, dataset: Dataset, test: CohortSelection, age: int,
 ) -> dict:
+    """Score available snapshots and omit years with no eligible papers at this checkpoint."""
     config, model = assessor.config, assessor.checkpoints[age]
+    available_on = assessor.available_on
     citations = index_citations(dataset)
     by_year: dict[int, list[EvaluationRows]] = defaultdict(list)
     snapshots_by_year: dict[int, list[Snapshot]] = defaultdict(list)
@@ -41,6 +43,11 @@ def _checkpoint_report(
     for index, cohort in enumerate(test.cohorts):
         snapshots = [make_snapshot(paper, citations.get(paper.id, ()), age, config.citation_weights)
                      for paper in cohort.papers]
+        eligible = [i for i, snapshot in enumerate(snapshots) if snapshot.through >= available_on]
+        if not eligible:
+            continue
+        snapshots = [snapshots[i] for i in eligible]
+        targets = cohort.percentiles[eligible]
         features = model.encoder.transform(snapshots)
         predicted = model.predictor.predict(features)
         margins = model.ranker.margins(features)
@@ -50,8 +57,8 @@ def _checkpoint_report(
         ]
         bounds, reasons = zip(*uncertainty, strict=True)
         rng = np.random.default_rng([config.model.seed, index])
-        pairs = sample_pairs(cohort.percentiles, config.model.max_pairs_per_cohort, rng)
-        rows = EvaluationRows(cohort.percentiles, predicted, margins, pairs, bounds, reasons)
+        pairs = sample_pairs(targets, config.model.max_pairs_per_cohort, rng)
+        rows = EvaluationRows(targets, predicted, margins, pairs, bounds, reasons)
         by_year[cohort.year].append(rows)
         snapshots_by_year[cohort.year].extend(snapshots)
         cohort_reports.append({
@@ -85,13 +92,14 @@ def _checkpoint_report(
         if observed_coverage is not None and Decimal(str(observed_coverage)) < warning_cutoff:
             year_report["UNDERCOVERAGE_WARNING"] = True
         by_year_reports.append(year_report)
-    reference = by_year_reports[0]
-    tracked = ("percentile_mae", "cohort_macro_spearman", "cohort_macro_pair_accuracy",
-               "interval_coverage", "abstention_rate")
-    for metrics in by_year_reports:
-        metrics["change_from_first_test_year"] = {
-            key: _compare(metrics[key], reference[key]) for key in tracked
-        }
+    if by_year_reports:
+        reference = by_year_reports[0]
+        tracked = ("percentile_mae", "cohort_macro_spearman", "cohort_macro_pair_accuracy",
+                   "interval_coverage", "abstention_rate")
+        for metrics in by_year_reports:
+            metrics["change_from_first_test_year"] = {
+                key: _compare(metrics[key], reference[key]) for key in tracked
+            }
     return {
         "checkpoint_days": age,
         "interval_calibration": asdict(model.interval),

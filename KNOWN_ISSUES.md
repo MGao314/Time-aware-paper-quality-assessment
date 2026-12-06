@@ -20,3 +20,10 @@
   schema lacks a cross-paper contribution identifier
 - fix in: Week 2, schema extension
 - until fixed: same NotImplementedError policy as above
+
+## Evaluation path bypassed Assessor.assess and ignored model_available_on
+
+- G4b found this through `test_evaluation_excludes_checkpoints_before_model_availability`.
+- `evaluate()` called `model.predictor.predict()` directly, bypassing the model availability guard in `Assessor.assess()`.
+- `_checkpoint_report()` now filters snapshots against `Assessor.available_on` before prediction. Both `evaluate()` and `backtest()` use this path.
+- Pre-fix reports could contain scores for evidence cutoffs earlier than model availability. G5 will rerun the baseline before it is used as a comparison anchor.
