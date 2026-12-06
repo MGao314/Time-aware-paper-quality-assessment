@@ -1,0 +1,952 @@
+{
+  "config": {
+    "protocol": {
+      "training_years": [
+        2009,
+        2014
+      ],
+      "calibration_years": [
+        2017,
+        2018
+      ],
+      "test_years": [
+        2021,
+        2023
+      ],
+      "evaluation_as_of": "2026-01-01",
+      "outcome_horizon_days": 730,
+      "minimum_cohort_size": 8
+    },
+    "model": {
+      "checkpoints_days": [
+        0,
+        180,
+        365
+      ],
+      "recency_half_life_years": 4.0,
+      "max_pairs_per_cohort": 1500,
+      "seed": 42
+    },
+    "uncertainty": {
+      "interval_coverage": 0.8,
+      "max_interval_width": 0.75,
+      "minimum_calibration_per_field": 8,
+      "minimum_abstract_words": 12
+    },
+    "citation_weights": {
+      "review_mention": 0.15,
+      "background": 0.3,
+      "result": 0.75,
+      "method": 1.1,
+      "deep_use": 1.6,
+      "unknown": 0.0
+    }
+  },
+  "model_available_on": "2021-01-01",
+  "training": {
+    "publication_years": [
+      2009,
+      2014
+    ],
+    "labels_before": "2017-01-01",
+    "cohorts": 12,
+    "papers": 432,
+    "excluded_cohorts": []
+  },
+  "calibration": {
+    "publication_years": [
+      2017,
+      2018
+    ],
+    "labels_before": "2021-01-01",
+    "cohorts": 4,
+    "papers": 144,
+    "excluded_cohorts": []
+  },
+  "test": {
+    "publication_years": [
+      2021,
+      2023
+    ],
+    "labels_before": "2026-01-01",
+    "cohorts": 6,
+    "papers": 216,
+    "excluded_cohorts": []
+  },
+  "checkpoints": [
+    {
+      "checkpoint_days": 0,
+      "interval_calibration": {
+        "radius": 0.31264295684783117,
+        "coverage": 0.8,
+        "calibration_count": 134
+      },
+      "calibration_papers_by_field": {
+        "methods": 67,
+        "theory": 67
+      },
+      "training_mean_weighted_citations": 0.0,
+      "overall": {
+        "papers": 216,
+        "cohorts": 6,
+        "percentile_mae": 0.2581706426055033,
+        "cohort_macro_spearman": 0.15748605748605748,
+        "spearman_cohorts": 6,
+        "preference_pairs": 3780,
+        "cohort_macro_pair_accuracy": 0.5679894179894179,
+        "cohort_macro_pair_brier": 0.28279063321837294,
+        "intervals": 198,
+        "interval_coverage": 0.6616161616161617,
+        "interval_mean_width": 0.6042710728963799,
+        "released_scores": 198,
+        "released_percentile_mae": 0.2523027494671815,
+        "released_interval_coverage": 0.6616161616161617,
+        "abstention_rate": 0.08333333333333337,
+        "abstention_reasons": {
+          "short_or_missing_abstract": 18
+        }
+      },
+      "by_year": [
+        {
+          "year": 2021,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.20743316893921107,
+          "cohort_macro_spearman": 0.5351351351351351,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.6944444444444444,
+          "cohort_macro_pair_brier": 0.2075858658987227,
+          "intervals": 69,
+          "interval_coverage": 0.782608695652174,
+          "interval_mean_width": 0.5937331994379036,
+          "released_scores": 69,
+          "released_percentile_mae": 0.2112626828217334,
+          "released_interval_coverage": 0.782608695652174,
+          "abstention_rate": 0.04166666666666663,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.0,
+          "mean_weighted_citations_change_from_training": 0.0,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.0,
+            "cohort_macro_spearman": 0.0,
+            "cohort_macro_pair_accuracy": 0.0,
+            "interval_coverage": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        {
+          "year": 2022,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.26801158439575656,
+          "cohort_macro_spearman": 0.07863577863577864,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.5293650793650794,
+          "cohort_macro_pair_brier": 0.29330867267337746,
+          "intervals": 64,
+          "interval_coverage": 0.640625,
+          "interval_mean_width": 0.6123734038446944,
+          "released_scores": 64,
+          "released_percentile_mae": 0.2584101589342527,
+          "released_interval_coverage": 0.640625,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 8
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.0,
+          "mean_weighted_citations_change_from_training": 0.0,
+          "UNDERCOVERAGE_WARNING": true,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.06057841545654549,
+            "cohort_macro_spearman": -0.45649935649935647,
+            "cohort_macro_pair_accuracy": -0.16507936507936505,
+            "interval_coverage": -0.14198369565217395,
+            "abstention_rate": 0.06944444444444453
+          }
+        },
+        {
+          "year": 2023,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.2990671744815425,
+          "cohort_macro_spearman": -0.14131274131274135,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.4801587301587302,
+          "cohort_macro_pair_brier": 0.3474773610830185,
+          "intervals": 65,
+          "interval_coverage": 0.5538461538461539,
+          "interval_mean_width": 0.6074797511724224,
+          "released_scores": 65,
+          "released_percentile_mae": 0.28985490935400243,
+          "released_interval_coverage": 0.5538461538461539,
+          "abstention_rate": 0.09722222222222221,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 7
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.0,
+          "mean_weighted_citations_change_from_training": 0.0,
+          "UNDERCOVERAGE_WARNING": true,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.09163400554233145,
+            "cohort_macro_spearman": -0.6764478764478765,
+            "cohort_macro_pair_accuracy": -0.21428571428571425,
+            "interval_coverage": -0.22876254180602007,
+            "abstention_rate": 0.05555555555555558
+          }
+        }
+      ],
+      "by_field_and_year": [
+        {
+          "year": 2021,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.1880850561704434,
+          "cohort_macro_spearman": 0.5979407979407979,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.7222222222222222,
+          "cohort_macro_pair_brier": 0.18867153399448838,
+          "intervals": 36,
+          "interval_coverage": 0.8611111111111112,
+          "interval_mean_width": 0.5897360264399842,
+          "released_scores": 36,
+          "released_percentile_mae": 0.1880850561704434,
+          "released_interval_coverage": 0.8611111111111112,
+          "abstention_rate": 0.0,
+          "abstention_reasons": {}
+        },
+        {
+          "year": 2021,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.22678128170797876,
+          "cohort_macro_spearman": 0.4723294723294723,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6666666666666666,
+          "cohort_macro_pair_brier": 0.22650019780295697,
+          "intervals": 33,
+          "interval_coverage": 0.696969696969697,
+          "interval_mean_width": 0.5980937517992702,
+          "released_scores": 33,
+          "released_percentile_mae": 0.23654736644132254,
+          "released_interval_coverage": 0.696969696969697,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2022,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.277710665097835,
+          "cohort_macro_spearman": 0.03758043758043759,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5222222222222223,
+          "cohort_macro_pair_brier": 0.30289492589129774,
+          "intervals": 32,
+          "interval_coverage": 0.65625,
+          "interval_mean_width": 0.6142200297260552,
+          "released_scores": 32,
+          "released_percentile_mae": 0.26851400923871155,
+          "released_interval_coverage": 0.65625,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2022,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2583125036936782,
+          "cohort_macro_spearman": 0.11969111969111969,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5365079365079365,
+          "cohort_macro_pair_brier": 0.2837224194554572,
+          "intervals": 32,
+          "interval_coverage": 0.625,
+          "interval_mean_width": 0.6105267779633337,
+          "released_scores": 32,
+          "released_percentile_mae": 0.24830630862979375,
+          "released_interval_coverage": 0.625,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2023,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.31622070785633016,
+          "cohort_macro_spearman": -0.1608751608751609,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.4444444444444444,
+          "cohort_macro_pair_brier": 0.3711004012968308,
+          "intervals": 33,
+          "interval_coverage": 0.5151515151515151,
+          "interval_mean_width": 0.6035784207920538,
+          "released_scores": 33,
+          "released_percentile_mae": 0.30915414662284185,
+          "released_interval_coverage": 0.5151515151515151,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2023,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.28191364110675493,
+          "cohort_macro_spearman": -0.12175032175032177,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5158730158730159,
+          "cohort_macro_pair_brier": 0.3238543208692063,
+          "intervals": 32,
+          "interval_coverage": 0.59375,
+          "interval_mean_width": 0.6115029981271773,
+          "released_scores": 32,
+          "released_percentile_mae": 0.26995257092051184,
+          "released_interval_coverage": 0.59375,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        }
+      ]
+    },
+    {
+      "checkpoint_days": 180,
+      "interval_calibration": {
+        "radius": 0.3193096699417605,
+        "coverage": 0.8,
+        "calibration_count": 134
+      },
+      "calibration_papers_by_field": {
+        "methods": 67,
+        "theory": 67
+      },
+      "training_mean_weighted_citations": 0.5528935185185185,
+      "overall": {
+        "papers": 216,
+        "cohorts": 6,
+        "percentile_mae": 0.24462681557565455,
+        "cohort_macro_spearman": 0.2681252681252681,
+        "spearman_cohorts": 6,
+        "preference_pairs": 3780,
+        "cohort_macro_pair_accuracy": 0.6113756613756615,
+        "cohort_macro_pair_brier": 0.2598463657405519,
+        "intervals": 198,
+        "interval_coverage": 0.696969696969697,
+        "interval_mean_width": 0.6122689150711144,
+        "released_scores": 198,
+        "released_percentile_mae": 0.24088710736572655,
+        "released_interval_coverage": 0.696969696969697,
+        "abstention_rate": 0.08333333333333337,
+        "abstention_reasons": {
+          "short_or_missing_abstract": 18
+        }
+      },
+      "by_year": [
+        {
+          "year": 2021,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.22136440161701312,
+          "cohort_macro_spearman": 0.4916344916344917,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.6738095238095239,
+          "cohort_macro_pair_brier": 0.22582363964237465,
+          "intervals": 69,
+          "interval_coverage": 0.7391304347826086,
+          "interval_mean_width": 0.595861359208066,
+          "released_scores": 69,
+          "released_percentile_mae": 0.2257544015807234,
+          "released_interval_coverage": 0.7391304347826086,
+          "abstention_rate": 0.04166666666666663,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.6756944444444445,
+          "mean_weighted_citations_change_from_training": 0.12280092592592595,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.0,
+            "cohort_macro_spearman": 0.0,
+            "cohort_macro_pair_accuracy": 0.0,
+            "interval_coverage": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        {
+          "year": 2022,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.2419468894459892,
+          "cohort_macro_spearman": 0.2841698841698842,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.6103174603174604,
+          "cohort_macro_pair_brier": 0.258006595389935,
+          "intervals": 64,
+          "interval_coverage": 0.734375,
+          "interval_mean_width": 0.6216170858398259,
+          "released_scores": 64,
+          "released_percentile_mae": 0.23319102758439267,
+          "released_interval_coverage": 0.734375,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 8
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.6583333333333334,
+          "mean_weighted_citations_change_from_training": 0.1054398148148149,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.020582487828976065,
+            "cohort_macro_spearman": -0.2074646074646075,
+            "cohort_macro_pair_accuracy": -0.06349206349206349,
+            "interval_coverage": -0.004755434782608647,
+            "abstention_rate": 0.06944444444444453
+          }
+        },
+        {
+          "year": 2023,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.2705691556639613,
+          "cohort_macro_spearman": 0.02857142857142857,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.55,
+          "cohort_macro_pair_brier": 0.2957088621893462,
+          "intervals": 65,
+          "interval_coverage": 0.6153846153846154,
+          "interval_mean_width": 0.6204818139226959,
+          "released_scores": 65,
+          "released_percentile_mae": 0.2645287351375816,
+          "released_interval_coverage": 0.6153846153846154,
+          "abstention_rate": 0.09722222222222221,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 7
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 0.6944444444444445,
+          "mean_weighted_citations_change_from_training": 0.141550925925926,
+          "UNDERCOVERAGE_WARNING": true,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.04920475404694816,
+            "cohort_macro_spearman": -0.4630630630630631,
+            "cohort_macro_pair_accuracy": -0.12380952380952381,
+            "interval_coverage": -0.12374581939799323,
+            "abstention_rate": 0.05555555555555558
+          }
+        }
+      ],
+      "by_field_and_year": [
+        {
+          "year": 2021,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.21849844092781723,
+          "cohort_macro_spearman": 0.48597168597168605,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6666666666666666,
+          "cohort_macro_pair_brier": 0.22301845881379287,
+          "intervals": 36,
+          "interval_coverage": 0.7777777777777778,
+          "interval_mean_width": 0.5832841923318417,
+          "released_scores": 36,
+          "released_percentile_mae": 0.21849844092781723,
+          "released_interval_coverage": 0.7777777777777778,
+          "abstention_rate": 0.0,
+          "abstention_reasons": {}
+        },
+        {
+          "year": 2021,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.22423036230620896,
+          "cohort_macro_spearman": 0.4972972972972973,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.680952380952381,
+          "cohort_macro_pair_brier": 0.22862882047095642,
+          "intervals": 33,
+          "interval_coverage": 0.696969696969697,
+          "interval_mean_width": 0.6095819048912203,
+          "released_scores": 33,
+          "released_percentile_mae": 0.2336699950202574,
+          "released_interval_coverage": 0.696969696969697,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2022,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.24881137143498305,
+          "cohort_macro_spearman": 0.2628056628056628,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6126984126984127,
+          "cohort_macro_pair_brier": 0.2595962446365316,
+          "intervals": 32,
+          "interval_coverage": 0.75,
+          "interval_mean_width": 0.6238601947245751,
+          "released_scores": 32,
+          "released_percentile_mae": 0.24302096146398552,
+          "released_interval_coverage": 0.75,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2022,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2350824074569955,
+          "cohort_macro_spearman": 0.30553410553410554,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6079365079365079,
+          "cohort_macro_pair_brier": 0.25641694614333843,
+          "intervals": 32,
+          "interval_coverage": 0.71875,
+          "interval_mean_width": 0.6193739769550769,
+          "released_scores": 32,
+          "released_percentile_mae": 0.22336109370479978,
+          "released_interval_coverage": 0.71875,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2023,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2765394609247976,
+          "cohort_macro_spearman": 0.048133848133848134,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5333333333333333,
+          "cohort_macro_pair_brier": 0.3070670596214237,
+          "intervals": 33,
+          "interval_coverage": 0.6060606060606061,
+          "interval_mean_width": 0.6207119028827429,
+          "released_scores": 33,
+          "released_percentile_mae": 0.27373945548264084,
+          "released_interval_coverage": 0.6060606060606061,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2023,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.264598850403125,
+          "cohort_macro_spearman": 0.009009009009009009,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5666666666666667,
+          "cohort_macro_pair_brier": 0.2843506647572687,
+          "intervals": 32,
+          "interval_coverage": 0.625,
+          "interval_mean_width": 0.6202445346826475,
+          "released_scores": 32,
+          "released_percentile_mae": 0.2550301797817393,
+          "released_interval_coverage": 0.625,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        }
+      ]
+    },
+    {
+      "checkpoint_days": 365,
+      "interval_calibration": {
+        "radius": 0.3001431562726722,
+        "coverage": 0.8,
+        "calibration_count": 134
+      },
+      "calibration_papers_by_field": {
+        "methods": 67,
+        "theory": 67
+      },
+      "training_mean_weighted_citations": 1.2209490740740743,
+      "overall": {
+        "papers": 216,
+        "cohorts": 6,
+        "percentile_mae": 0.23506461702557552,
+        "cohort_macro_spearman": 0.3321321321321321,
+        "spearman_cohorts": 6,
+        "preference_pairs": 3780,
+        "cohort_macro_pair_accuracy": 0.6296296296296297,
+        "cohort_macro_pair_brier": 0.24635361783461598,
+        "intervals": 198,
+        "interval_coverage": 0.6818181818181818,
+        "interval_mean_width": 0.5837707065451049,
+        "released_scores": 198,
+        "released_percentile_mae": 0.2313985392041021,
+        "released_interval_coverage": 0.6818181818181818,
+        "abstention_rate": 0.08333333333333337,
+        "abstention_reasons": {
+          "short_or_missing_abstract": 18
+        }
+      },
+      "by_year": [
+        {
+          "year": 2021,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.2102479452171354,
+          "cohort_macro_spearman": 0.5231660231660231,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.6928571428571428,
+          "cohort_macro_pair_brier": 0.2123133941608472,
+          "intervals": 69,
+          "interval_coverage": 0.7536231884057971,
+          "interval_mean_width": 0.5700346830661249,
+          "released_scores": 69,
+          "released_percentile_mae": 0.21484049502970026,
+          "released_interval_coverage": 0.7536231884057971,
+          "abstention_rate": 0.04166666666666663,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 1.1736111111111112,
+          "mean_weighted_citations_change_from_training": -0.04733796296296311,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.0,
+            "cohort_macro_spearman": 0.0,
+            "cohort_macro_pair_accuracy": 0.0,
+            "interval_coverage": 0.0,
+            "abstention_rate": 0.0
+          }
+        },
+        {
+          "year": 2022,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.23833632413442343,
+          "cohort_macro_spearman": 0.327027027027027,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.6214285714285714,
+          "cohort_macro_pair_brier": 0.24998248080232996,
+          "intervals": 64,
+          "interval_coverage": 0.734375,
+          "interval_mean_width": 0.5901958823971754,
+          "released_scores": 64,
+          "released_percentile_mae": 0.22872638366286963,
+          "released_interval_coverage": 0.734375,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 8
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 1.3069444444444445,
+          "mean_weighted_citations_change_from_training": 0.0859953703703702,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.02808837891728802,
+            "cohort_macro_spearman": -0.1961389961389961,
+            "cohort_macro_pair_accuracy": -0.0714285714285714,
+            "interval_coverage": -0.019248188405797118,
+            "abstention_rate": 0.06944444444444453
+          }
+        },
+        {
+          "year": 2023,
+          "papers": 72,
+          "cohorts": 2,
+          "percentile_mae": 0.2566095817251676,
+          "cohort_macro_spearman": 0.1462033462033462,
+          "spearman_cohorts": 2,
+          "preference_pairs": 1260,
+          "cohort_macro_pair_accuracy": 0.5746031746031746,
+          "cohort_macro_pair_brier": 0.2767649785406709,
+          "intervals": 65,
+          "interval_coverage": 0.5538461538461539,
+          "interval_mean_width": 0.5920256967838295,
+          "released_scores": 65,
+          "released_percentile_mae": 0.25160658539906533,
+          "released_interval_coverage": 0.5538461538461539,
+          "abstention_rate": 0.09722222222222221,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 7
+          },
+          "nominal_coverage": 0.8,
+          "out_of_vocabulary_rate": 0.0,
+          "mean_weighted_citations": 1.2680555555555557,
+          "mean_weighted_citations_change_from_training": 0.047106481481481444,
+          "UNDERCOVERAGE_WARNING": true,
+          "change_from_first_test_year": {
+            "percentile_mae": 0.04636163650803221,
+            "cohort_macro_spearman": -0.37696267696267693,
+            "cohort_macro_pair_accuracy": -0.11825396825396828,
+            "interval_coverage": -0.19977703455964324,
+            "abstention_rate": 0.05555555555555558
+          }
+        }
+      ],
+      "by_field_and_year": [
+        {
+          "year": 2021,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.20539483173613787,
+          "cohort_macro_spearman": 0.5276705276705277,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.692063492063492,
+          "cohort_macro_pair_brier": 0.21180681268851506,
+          "intervals": 36,
+          "interval_coverage": 0.7777777777777778,
+          "interval_mean_width": 0.5603171196672577,
+          "released_scores": 36,
+          "released_percentile_mae": 0.20539483173613787,
+          "released_interval_coverage": 0.7777777777777778,
+          "abstention_rate": 0.0,
+          "abstention_reasons": {}
+        },
+        {
+          "year": 2021,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2151010586981331,
+          "cohort_macro_spearman": 0.5186615186615187,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6936507936507936,
+          "cohort_macro_pair_brier": 0.21281997563317934,
+          "intervals": 33,
+          "interval_coverage": 0.7272727272727273,
+          "interval_mean_width": 0.5806356613194346,
+          "released_scores": 33,
+          "released_percentile_mae": 0.22514485498631387,
+          "released_interval_coverage": 0.7272727272727273,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2022,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.25072215329240627,
+          "cohort_macro_spearman": 0.25868725868725867,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6063492063492063,
+          "cohort_macro_pair_brier": 0.2618064501060786,
+          "intervals": 32,
+          "interval_coverage": 0.6875,
+          "interval_mean_width": 0.5931042803777473,
+          "released_scores": 32,
+          "released_percentile_mae": 0.24304810827180864,
+          "released_interval_coverage": 0.6875,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2022,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2259504949764407,
+          "cohort_macro_spearman": 0.3953667953667954,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.6365079365079365,
+          "cohort_macro_pair_brier": 0.2381585114985813,
+          "intervals": 32,
+          "interval_coverage": 0.78125,
+          "interval_mean_width": 0.5872874844166033,
+          "released_scores": 32,
+          "released_percentile_mae": 0.21440465905393058,
+          "released_interval_coverage": 0.78125,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        },
+        {
+          "year": 2023,
+          "field": "methods",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2627051311664705,
+          "cohort_macro_spearman": 0.17297297297297298,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5603174603174603,
+          "cohort_macro_pair_brier": 0.28566563007507384,
+          "intervals": 33,
+          "interval_coverage": 0.48484848484848486,
+          "interval_mean_width": 0.5934685525497975,
+          "released_scores": 33,
+          "released_percentile_mae": 0.25984889971742714,
+          "released_interval_coverage": 0.48484848484848486,
+          "abstention_rate": 0.08333333333333337,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 3
+          }
+        },
+        {
+          "year": 2023,
+          "field": "theory",
+          "papers": 36,
+          "cohorts": 1,
+          "percentile_mae": 0.2505140322838647,
+          "cohort_macro_spearman": 0.11943371943371943,
+          "spearman_cohorts": 1,
+          "preference_pairs": 630,
+          "cohort_macro_pair_accuracy": 0.5888888888888889,
+          "cohort_macro_pair_brier": 0.26786432700626794,
+          "intervals": 32,
+          "interval_coverage": 0.625,
+          "interval_mean_width": 0.590537751775175,
+          "released_scores": 32,
+          "released_percentile_mae": 0.24310669875825464,
+          "released_interval_coverage": 0.625,
+          "abstention_rate": 0.11111111111111116,
+          "abstention_reasons": {
+            "short_or_missing_abstract": 4
+          }
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "paper_id": "methods-2021-000",
+      "field": "methods",
+      "cohort_year": 2021,
+      "requested_as_of": "2022-09-07",
+      "model_available_on": "2021-01-01",
+      "checkpoint_days": 365,
+      "evidence_through": "2022-09-07",
+      "status": "scored",
+      "score": 0.7601477665898468,
+      "interval": [
+        0.46000461031717466,
+        1.0
+      ],
+      "nominal_coverage": 0.8,
+      "abstention_reasons": [],
+      "citation_function_counts": {
+        "background": 1,
+        "deep_use": 2,
+        "result": 1
+      },
+      "weighted_citations": 4.25,
+      "contributions": [
+        {
+          "id": "primary",
+          "kind": "method",
+          "source": "supplied",
+          "weighted_citations": 3.95
+        }
+      ],
+      "max_attributed_weight": 3.95,
+      "mean_attributed_weight": 3.95,
+      "unattributed_weight": 0.3,
+      "coverage": 0.8,
+      "abstain_reasons": [],
+      "aggregation_method": "Maximum and mean per-contribution citation weights, with unattributed weight reported separately"
+    },
+    {
+      "paper_id": "theory-2021-002",
+      "field": "theory",
+      "cohort_year": 2021,
+      "requested_as_of": "2022-03-23",
+      "model_available_on": "2021-01-01",
+      "checkpoint_days": 365,
+      "evidence_through": "2022-03-23",
+      "status": "insufficient_evidence",
+      "score": null,
+      "interval": null,
+      "nominal_coverage": 0.8,
+      "abstention_reasons": [
+        "short_or_missing_abstract"
+      ],
+      "citation_function_counts": {
+        "result": 1
+      },
+      "weighted_citations": 0.75,
+      "contributions": [
+        {
+          "id": "primary",
+          "kind": "conceptual",
+          "source": "supplied",
+          "weighted_citations": 0.75
+        },
+        {
+          "id": "secondary",
+          "kind": "empirical",
+          "source": "supplied",
+          "weighted_citations": 0.0
+        }
+      ],
+      "max_attributed_weight": 0.75,
+      "mean_attributed_weight": 0.375,
+      "unattributed_weight": 0.0,
+      "coverage": null,
+      "abstain_reasons": [
+        "short_or_missing_abstract"
+      ],
+      "aggregation_method": "Maximum and mean per-contribution citation weights, with unattributed weight reported separately"
+    }
+  ]
+}

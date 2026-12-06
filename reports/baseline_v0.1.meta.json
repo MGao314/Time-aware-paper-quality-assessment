@@ -1,0 +1,11 @@
+{
+  "report": "reports/baseline_v0.1.json",
+  "source_commit": "65da944932d20bded2214202e370d4a527be8717",
+  "source_tag": "g4b-passed",
+  "command": "python -m paper_quality demo --config configs/default.toml",
+  "config": "configs/default.toml",
+  "dataset": "synthetic",
+  "seed": 42,
+  "sha256": "07d6179a31e6f1569a1768c4a2cdf430d253a23b373aeecf97b8925e9a125706",
+  "rerun_comparison": "byte-identical"
+}
